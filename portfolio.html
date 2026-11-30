@@ -1,0 +1,234 @@
+<title>Sam Okafor Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky identity column on the left, a ledger of work on the right; stacks to one column on phones */
+:root {
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --ink: #141a24;
+  --muted: #5a6475;
+  --line: #d3d8e0;
+  --accent: #2346d8;
+  --accent-soft: #e2e8ff;
+  --ok: #1f8a4c;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f131a; --surface: #171c26; --ink: #e8ecf3; --muted: #97a1b3;
+    --line: #2a3242; --accent: #7d97ff; --accent-soft: #1d2747; --ok: #4fc483;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f131a; --surface: #171c26; --ink: #e8ecf3; --muted: #97a1b3;
+  --line: #2a3242; --accent: #7d97ff; --accent-soft: #1d2747; --ok: #4fc483;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+.wrap {
+  max-width: 1120px; margin: 0 auto; padding-block: 56px 72px;
+  display: grid; grid-template-columns: 300px 1fr; gap: 64px;
+}
+.side { position: sticky; top: 40px; align-self: start; display: grid; gap: 28px; }
+.mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: .04em; color: var(--muted); }
+.label { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 20%, transparent); }
+h1 { font-size: clamp(44px, 6vw, 64px); font-weight: 800; line-height: .95; letter-spacing: -.03em; }
+.role { font-size: 18px; color: var(--muted); margin: 0; }
+.side nav { display: grid; gap: 4px; }
+.side nav a { color: var(--ink); text-decoration: none; display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+.side nav a span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.side nav a:hover { color: var(--accent); }
+.contact { display: grid; gap: 8px; }
+.copy-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.copy-row code { font-family: var(--mono); font-size: 13.5px; user-select: all; }
+button {
+  font: 500 12.5px var(--mono); color: var(--accent); background: var(--accent-soft);
+  border: 0; border-radius: 6px; padding: 5px 10px; cursor: pointer;
+}
+.links { display: flex; gap: 16px; flex-wrap: wrap; font-weight: 500; }
+
+main { display: grid; gap: 72px; min-width: 0; }
+.intro p { font-family: var(--display); font-size: clamp(24px, 3vw, 32px); line-height: 1.25; font-weight: 400; letter-spacing: -.01em; margin: 0; max-width: 24em; }
+.intro em { font-style: normal; color: var(--accent); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 32px; }
+.facts div { background: var(--surface); padding: 16px 18px; display: grid; gap: 2px; }
+.facts b { font-family: var(--display); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+section > header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 8px; gap: 12px; }
+h2 { font-size: 26px; font-weight: 600; letter-spacing: -.01em; }
+
+.project { display: grid; grid-template-columns: 72px 1fr; gap: 20px; padding-block: 28px; border-bottom: 1px solid var(--line); }
+.project .yr { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 6px; font-variant-numeric: tabular-nums; }
+.project .body { display: grid; gap: 10px; min-width: 0; }
+.project h3 { font-size: 24px; font-weight: 600; letter-spacing: -.01em; }
+.project h3 a { color: var(--ink); text-decoration: none; }
+.project h3 a:hover { color: var(--accent); }
+.project p { margin: 0; color: var(--muted); max-width: 62ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--mono); font-size: 12.5px; }
+.meta .result { color: var(--ok); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-family: var(--mono); font-size: 11.5px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
+
+.xp { display: grid; }
+.xp-row { display: grid; grid-template-columns: 140px 1fr auto; gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); align-items: baseline; }
+.xp-row strong { font-weight: 600; }
+.xp-row .mono { white-space: nowrap; }
+
+.skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-top: 16px; }
+.skills ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; }
+
+.now { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 28px; display: grid; gap: 10px; }
+.now p { margin: 0; max-width: 62ch; }
+footer { color: var(--muted); font-size: 14px; }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: 1fr; gap: 48px; padding-block: 32px 48px; }
+  .side { position: static; }
+  .side nav { display: none; }
+}
+@media (max-width: 560px) {
+  .facts, .skills { grid-template-columns: 1fr; }
+  .project { grid-template-columns: 1fr; gap: 6px; }
+  .project .yr { padding-top: 0; }
+  .xp-row { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="status">Open to freelance · Jan 2027</div>
+    <div style="display:grid;gap:12px">
+      <h1>Sam<br>Okafor</h1>
+      <p class="role">Product designer &amp; front-end developer</p>
+      <div class="mono">Lagos ⇄ Berlin · UTC+1</div>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#work">Selected work <span>04</span></a>
+      <a href="#experience">Experience <span>03</span></a>
+      <a href="#skills">Toolkit</a>
+      <a href="#now">Now</a>
+    </nav>
+    <div class="contact">
+      <div class="label">Contact</div>
+      <div class="copy-row">
+        <code id="email">hello@samokafor.dev</code>
+        <button type="button" id="copy-btn">Copy</button>
+      </div>
+      <div class="links">
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="intro">
+      <p>I design and build interfaces for <em>money, health and logistics</em> products, where a confusing screen costs someone real time or real money.</p>
+      <div class="facts">
+        <div><b>7 yrs</b><span class="mono">shipping product</span></div>
+        <div><b>22</b><span class="mono">products launched</span></div>
+        <div><b>3.1M</b><span class="mono">monthly users reached</span></div>
+      </div>
+    </div>
+
+    <section id="work">
+      <header><h2>Selected work</h2><span class="mono">2023 – 2026</span></header>
+
+      <article class="project">
+        <div class="yr">2026</div>
+        <div class="body">
+          <h3><a href="#work">Ledgerline: payroll for small teams</a></h3>
+          <p>Redesigned the pay-run flow for a payroll startup serving 4,000 businesses. Collapsed nine screens into a single review table with inline fixes for missing tax IDs.</p>
+          <div class="meta"><span>Lead designer + front end</span><span class="result">Pay-run time −58%</span></div>
+          <div class="tags"><span>React</span><span>TypeScript</span><span>Figma</span><span>Design system</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="yr">2025</div>
+        <div class="body">
+          <h3><a href="#work">Clinic Queue</a></h3>
+          <p>A check-in kiosk and SMS queue for outpatient clinics. Built offline-first so it keeps working through power and network drops.</p>
+          <div class="meta"><span>Solo, design to deploy</span><span class="result">Avg. wait −41 min</span></div>
+          <div class="tags"><span>Svelte</span><span>IndexedDB</span><span>Twilio</span><span>PWA</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="yr">2024</div>
+        <div class="body">
+          <h3><a href="#work">Haulr dispatch board</a></h3>
+          <p>Real-time map and lane board for a freight broker's dispatch team, replacing three spreadsheets and a group chat.</p>
+          <div class="meta"><span>Front-end lead, team of 4</span><span class="result">Loads per dispatcher +35%</span></div>
+          <div class="tags"><span>Next.js</span><span>Mapbox</span><span>WebSockets</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="yr">2023</div>
+        <div class="body">
+          <h3><a href="#work">Tally, open-source budgeting kit</a></h3>
+          <p>A small library of accessible charts and form inputs for personal-finance apps. Used in 140+ public repositories.</p>
+          <div class="meta"><span>Creator &amp; maintainer</span><span class="result">2.4k GitHub stars</span></div>
+          <div class="tags"><span>Web Components</span><span>D3</span><span>WCAG 2.2 AA</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="experience">
+      <header><h2>Experience</h2><span class="mono">full time</span></header>
+      <div class="xp">
+        <div class="xp-row"><span class="mono">2024 – now</span><div><strong>Senior Product Designer</strong>, Ledgerline</div><span class="mono">Berlin</span></div>
+        <div class="xp-row"><span class="mono">2021 – 2024</span><div><strong>Front-end Engineer</strong>, Haulr</div><span class="mono">Remote</span></div>
+        <div class="xp-row"><span class="mono">2019 – 2021</span><div><strong>UI Developer</strong>, Paystack partner agency</div><span class="mono">Lagos</span></div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <header><h2>Toolkit</h2></header>
+      <div class="skills">
+        <div><div class="label">Design</div><ul><li>Figma &amp; prototyping</li><li>Design systems</li><li>Usability testing</li><li>Information design</li></ul></div>
+        <div><div class="label">Build</div><ul><li>TypeScript, React, Svelte</li><li>CSS architecture</li><li>Data viz with D3</li><li>Node &amp; Postgres basics</li></ul></div>
+        <div><div class="label">Practice</div><ul><li>Accessibility audits</li><li>Workshops &amp; discovery</li><li>Mentoring juniors</li><li>Writing specs</li></ul></div>
+      </div>
+    </section>
+
+    <section id="now" class="now">
+      <div class="label">Now · December 2026</div>
+      <p>Finishing the Ledgerline design system, writing a short guide on designing tables for money, and taking on one freelance project for early 2027. If you have a product where clarity matters, I'd like to hear about it.</p>
+    </section>
+
+    <footer>© 2026 Sam Okafor · Built by hand, no tracking.</footer>
+  </main>
+</div>
+
+<script>
+document.getElementById('copy-btn').addEventListener('click', async (e) => {
+  const btn = e.currentTarget, text = document.getElementById('email').textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+  catch (_) {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected';
+  }
+  setTimeout(() => btn.textContent = 'Copy', 1600);
+});
+</script>
